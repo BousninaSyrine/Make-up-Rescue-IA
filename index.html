@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MakeUp Rescue AI</title>
+<style>
+:root{--pink:#d96b91;--deep:#713d55;--cream:#fff9f6;--ink:#34262d;--muted:#806f77}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;background:#fff;position:sticky;top:0;z-index:2;box-shadow:0 2px 14px #713d5510}
+.logo{font-weight:800;color:var(--deep);font-size:20px}.logo span{color:var(--pink)}
+nav a{margin-left:22px;text-decoration:none;color:var(--deep);font-size:14px}
+.hero{padding:72px 8%;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;background:linear-gradient(120deg,#fff1f5,#fffaf4)}
+.tag{color:var(--pink);font-weight:bold;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.05;margin:15px 0;color:var(--deep)}.hero p{font-size:17px;line-height:1.7;color:var(--muted);max-width:520px}
+.btn{display:inline-block;background:var(--pink);color:white;padding:14px 22px;border:0;border-radius:30px;text-decoration:none;font-weight:bold;cursor:pointer}.hero-art{background:#f5dce5;border-radius:48% 48% 25px 25px;padding:35px;text-align:center;min-height:300px;display:grid;place-items:center}.hero-art .face{font-size:130px}
+section{padding:65px 8%}.section-title{text-align:center;color:var(--deep);font-size:32px;margin:0 0 12px}.sub{text-align:center;color:var(--muted);margin:0 auto 35px;max-width:600px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step,.panel{background:white;border:1px solid #f1dfe6;border-radius:18px;padding:24px}.num{color:var(--pink);font-size:26px;font-weight:bold}.step h3{color:var(--deep)}
+.analyzer{background:#fff0f5}.workspace{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel h3{color:var(--deep);margin-top:0}.upload{border:2px dashed #e5a9bf;border-radius:15px;padding:25px;text-align:center;background:#fffafd}.upload input{max-width:100%;margin:15px 0}.preview{max-width:100%;max-height:260px;border-radius:12px;display:none;margin:15px auto}.field{width:100%;padding:12px;border:1px solid #e7cbd6;border-radius:10px;margin:8px 0 16px;background:white;color:var(--ink)}
+.result{margin-top:18px;background:#fff7fa;border-left:4px solid var(--pink);padding:16px;border-radius:10px;line-height:1.6;display:none}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;padding:28px;background:#713d55;color:white}
+@media(max-width:700px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:200px}.steps,.workspace{grid-template-columns:1fr}section{padding:48px 6%}}
+</style>
+</head>
+<body>
+<header><div class="logo">MakeUp <span>Rescue AI</span></div><nav><a href="#home">Accueil</a><a href="#how">Comment ça marche</a><a href="#analyze">Essayer</a></nav></header>
+<main>
+<section class="hero" id="home">
+ <div><div class="tag">BEAUTY • SMART • SIMPLE</div><h1>Sauvez votre maquillage.</h1><p>Une petite erreur ? Pas besoin de tout recommencer. MakeUp Rescue AI vous aide à comprendre le problème et à trouver une solution avec les produits que vous avez déjà.</p><a class="btn" href="#analyze">Analyser mon maquillage</a></div>
+ <div class="hero-art"><div><div class="face">💄</div><h2>Votre assistant beauté intelligent</h2></div></div>
+</section>
+<section id="how"><h2 class="section-title">Comment ça marche ?</h2><p class="sub">Trois étapes simples pour trouver une solution adaptée.</p>
+ <div class="steps"><article class="step"><div class="num">01</div><h3>Ajoutez une photo</h3><p>Importez une photo de votre maquillage.</p></article><article class="step"><div class="num">02</div><h3>Décrivez le souci</h3><p>Choisissez le problème et indiquez les produits disponibles.</p></article><article class="step"><div class="num">03</div><h3>Découvrez la solution</h3><p>Recevez des conseils faciles à suivre, étape par étape.</p></article></div>
+</section>
+<section class="analyzer" id="analyze"><h2 class="section-title">Votre espace Rescue</h2><p class="sub">Ajoutez une photo et quelques détails pour obtenir un conseil de démonstration.</p>
+ <div class="workspace">
+  <div class="panel"><h3>1. Votre maquillage</h3><div class="upload"><div style="font-size:35px">📷</div><strong>Choisissez une photo</strong><br><input type="file" id="photo" accept="image/*"><img id="preview" class="preview" alt="Aperçu de votre photo"></div><p class="hint">La photo reste dans cette démonstration sur votre appareil.</p></div>
+  <div class="panel"><h3>2. Votre problème</h3><label for="issue">Quel est le problème ?</label><select class="field" id="issue"><option value="fond de teint mal réparti">Fond de teint mal réparti</option><option value="anticernes qui marque les plis">Anticernes qui marque les plis</option><option value="mascara qui a débordé">Mascara qui a débordé</option><option value="rouge à lèvres qui dépasse">Rouge à lèvres qui dépasse</option><option value="fard à paupières trop intense">Fard à paupières trop intense</option></select>
+  <label for="products">Quels produits avez-vous ?</label><input class="field" id="products" placeholder="Ex. éponge, pinceau, coton-tige..."><button class="btn" id="analyzeBtn">Trouver une solution</button><div class="result" id="result" aria-live="polite"></div></div>
+ </div><p class="hint" style="text-align:center;margin:20px auto 0;max-width:700px">Prototype pédagogique : cette version ne réalise pas encore une véritable analyse par intelligence artificielle. Elle affiche des conseils prédéfinis selon le problème choisi.</p>
+</section>
+</main>
+<footer>MakeUp Rescue AI · La beauté, avec une seconde chance.</footer>
+<script>
+const photo=document.getElementById('photo'), preview=document.getElementById('preview');
+photo.addEventListener('change',()=>{const file=photo.files[0];if(file){preview.src=URL.createObjectURL(file);preview.style.display='block';}});
+const advice={
+'fond de teint mal réparti':'Appliquez une petite quantité de fond de teint et estompez doucement avec une éponge légèrement humide, sans ajouter trop de produit.',
+'anticernes qui marque les plis':'Estompez délicatement l’excès avec une éponge propre. Ajoutez une très petite quantité de poudre si vous en avez.',
+'mascara qui a débordé':'Laissez sécher la petite trace, puis retirez-la doucement avec un coton-tige propre. Évitez de frotter.',
+'rouge à lèvres qui dépasse':'Utilisez un coton-tige pour nettoyer le contour, puis redessinez doucement la forme des lèvres.',
+'fard à paupières trop intense':'Estompez les bords avec un pinceau propre pour adoucir la couleur.'
+};
+document.getElementById('analyzeBtn').addEventListener('click',()=>{
+ const issue=document.getElementById('issue').value, products=document.getElementById('products').value.trim();
+ const result=document.getElementById('result');
+ result.style.display='block';
+ result.innerHTML='<strong>Votre conseil personnalisé</strong><br>'+advice[issue]+'<br><br><strong>Vos produits :</strong> '+(products?escapeHtml(products):'Aucun produit indiqué. Utilisez uniquement un outil propre et adapté.')+'<br><span class="hint">Conseil de démonstration : vérifiez toujours que le produit convient à votre peau et évitez le contact avec les yeux.</span>';
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body></html>
